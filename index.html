@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surya | PHP Laravel Developer</title>
+  <meta name="description" content="Official Portfolio of Surya, a 2-Year Experienced PHP Laravel Developer based in India seeking software engineering jobs in Dubai, Abu Dhabi, UAE, and Global Remote/Relocation roles. Expert in Laravel 11/10, REST APIs & MySQL.">
+  <meta name="keywords" content="Surya PHP Developer, Surya Laravel Developer, India PHP Developer, UAE Software Engineer, Dubai PHP Developer, Abu Dhabi Laravel Jobs, International Relocation, Remote Laravel Developer">
+
+  <!-- Favicon -->
+
+  <!-- Fonts & Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Three.js 3D WebGL Library for 3D Mesh Particle Graphics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Reading Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Background Ambient Mesh & Interactive 3D Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-bottom"></div>
+
+  <!-- Header Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+     <a href="#home" class="logo">
+  <img src="photo1.jpg" alt="Surya T" class="logo-image" onclick="openPhotoModal(event)">
+  <span>SURYA<span class="text-gold"> T</span></span>
+</a>
+
+
+<style>
+ /* Clickable Profile Photo */
+.logo-image {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(226, 190, 120, 0.4);
+}
+
+/* Photo Modal */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.photo-modal.active {
+  display: flex;
+}
+
+.photo-modal-content {
+  position: relative;
+  max-width: 450px;
+  width: 100%;
+  animation: photoZoom 0.3s ease;
+}
+
+.full-profile-photo {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: -45px;
+  right: 0;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@keyframes photoZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+
+      <nav class="nav-links" id="nav-menu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="uae-badge">
+          <span class="pulse-dot"></span>
+          <span> UAE🌍</span>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: var(--nav-height);">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="page-view active-view">
+      <div class="container section-padding" style="padding-top: 60px;">
+        
+        <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 50px; align-items: center;" class="hero-grid">
+          
+          <!-- Hero Text -->
+          <div class="reveal-left">
+            <!-- <div class="section-tag">
+              SURYA • PHP 8.3 & LARAVEL SPECIALIST (2 YRS EXP) • BASED IN INDIA 🇮🇳
+            </div> -->
+
+           <h1 class="hero-title">
+    <span class="typing-text"></span>
+    <span class="typing-cursor">|</span>
+</h1>
+<style>
+  /* Clickable Profile Photo */
+.logo-image {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(226, 190, 120, 0.4);
+}
+
+/* Photo Modal */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.photo-modal.active {
+  display: flex;
+}
+
+.photo-modal-content {
+  position: relative;
+  max-width: 450px;
+  width: 100%;
+  animation: photoZoom 0.3s ease;
+}
+
+.full-profile-photo {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: -45px;
+  right: 0;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@keyframes photoZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+<script>
+const designations = [
+    "PHP Developer",
+    "Backend Developer",
+    "Laravel Developer",
+    "Web Developer",
+    "Web Application Developer"
+];
+
+const typingText = document.querySelector(".typing-text");
+
+let designationIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+    const currentText = designations[designationIndex];
+
+    if (!isDeleting) {
+        typingText.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentText.length) {
+            isDeleting = true;
+            setTimeout(typeEffect, 1800);
+            return;
+        }
+    } else {
+        typingText.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            isDeleting = false;
+            designationIndex++;
+
+            if (designationIndex >= designations.length) {
+                designationIndex = 0;
+            }
+        }
+    }
+
+    setTimeout(typeEffect, isDeleting ? 60 : 100);
+}
+
+typeEffect();
+</script>
+
+            <p style="font-size: 1.0rem; margin-bottom: 32px; line-height: 1.7;">
+              I'm <strong>Surya,</strong> a Computer Science graduate turning code into scalable, real-world products. Over the past 2 years, I've architected high-performance web applications with <strong>Laravel, PHP, MySQL, and RESTful APIs</strong>, shipping everything from live tracking systems to e-commerce platforms that handle real users every day. Now looking to bring that momentum to a team in <strong>Dubai, Abu Dhabi, the UAE, or fully remote open to relocation</strong>.
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 42px;">
+              <a href="#projects" class="btn btn-primary">
+                <span>View Portfolio Projects</span> ➔
+              </a>
+              <button onclick="openWhatsAppConnect()" class="btn btn-outline">
+                <span>💬 Direct WhatsApp Chat</span>
+              </button>
+              <button onclick="openResumeModal()" class="btn btn-outline">
+                <span>📄 View Resume / CV</span>
+              </button>
+            </div>
+
+            <div class="animated-gradient-border">
+              <div style="padding: 18px 22px; background: rgba(13, 15, 22, 0.95); border-radius: var(--radius-lg); display: flex; align-items: center; gap: 16px; font-size: 0.92rem;">
+                <span style="font-size: 1.6rem;">✈️</span>
+                <div>
+                  <strong style="color: var(--text-primary);">Availability & Mobility Status:</strong>
+<span style="color: var(--text-secondary); display: block;">Based in India • Available for UAE / Overseas Relocation • Immediate Joiner • Valid Passport</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Code Inspector Terminal -->
+          <div class="reveal-right">
+            <div class="code-window tilt-card">
+              <div class="code-header">
+                <div class="code-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+
+                <div class="code-tabs">
+                  <button class="code-tab active" data-snippet="candidate" onclick="switchSnippet('candidate')">Candidate.php</button>
+                  <button class="code-tab" data-snippet="orders" onclick="switchSnippet('orders')">OrderAdmin.php</button>
+                  <button class="code-tab" data-snippet="fleet" onclick="switchSnippet('fleet')">FleetService.php</button>
+                </div>
+
+                <span class="code-title" id="code-window-filename">CandidateController.php</span>
+              </div>
+              <div class="code-body">
+                <pre><code id="typewriter-code"></code></pre>
+              </div>
+              <div id="typewriter-output" style="display: none; padding: 12px 20px; background: rgba(0,0,0,0.5); border-top: 1px solid var(--border-subtle); font-family: var(--font-code); font-size: 0.82rem;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Animated Stats Counter Cards -->
+        <div class="reveal" style="margin-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+          
+          <div class="card tilt-card" style="text-align: center; padding: 26px;">
+            <div style="font-family: var(--font-heading); font-size: 2.9rem; font-weight: 800; color: var(--accent-gold);" data-counter="2" data-suffix="+ Years">0</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">Commercial PHP & Laravel Exp</p>
+          </div>
+
+        
+
+          <div class="card tilt-card" style="text-align: center; padding: 26px;">
+            <div style="font-family: var(--font-heading); font-size: 2.9rem; font-weight: 800; color: var(--accent-gold);" data-counter="100" data-suffix="%">0</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">Relocation & Remote Readiness</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 2: ABOUT ==================== -->
+   <section id="view-about" class="page-view">
+      <div class="container section-padding">
+        
+        <div class="section-header"></div>
+
+        <!-- Row 1: About + UAE Target, same height -->
+       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch;" class="about-grid">
+          
+          <div class="card tilt-card reveal-left" style="margin: 0; box-sizing: border-box;">
+            <h3 style="margin-top: 0; margin-bottom: 16px; color: var(--accent-gold);">ABOUT</h3>
+            <p style="margin-bottom: 16px;">
+              I'm Surya, a Computer Science graduate with two years of experience designing and developing high-performance web applications using Laravel. I focus on clean, maintainable code and backend systems built for real-world business use.
+            </p>
+            <p style="margin-bottom: 20px;">
+              I've worked across diverse platforms  a food delivery admin panel, an employment exchange portal, a car rental management system, a ticketing analytics dashboard, and a creative agency platform  building expertise in backend architecture, MySQL database design, and role-based access control (RBAC).
+            </p>
+          </div>
+
+          <div class="uae-relocation-card tilt-card reveal-right" style="grid-template-columns: 1fr; margin: 0; box-sizing: border-box;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; margin-top: 0; margin-bottom: 12px;">
+                <h3 style="font-size: 1.4rem; margin: 0;">UAE & Global Opportunity Target</h3>
+              </div>
+              <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 20px;">
+                Based in India, actively seeking PHP Laravel Developer roles in Dubai, Abu Dhabi, and the wider UAE, as well as global remote positions.
+              </p>
+
+              <div class="uae-stat-box">
+                <!-- <div class="uae-stat-item">
+                  <span style="color: var(--text-muted);">Current Location</span>
+                  <strong style="color: var(--text-primary);">India</strong>
+                </div> -->
+                <div class="uae-stat-item">
+                  <span style="color: var(--text-muted);">Target Opportunities</span>
+                  <strong style="color: var(--accent-gold);">UAE (Dubai / Abu Dhabi) & Global</strong>
+                </div>
+                <div class="uae-stat-item">
+                  <span style="color: var(--text-muted);">Notice Period</span>
+                  <strong style="color: #34d399;">Immediate</strong>
+                </div>
+                <div class="uae-stat-item">
+                  <span style="color: var(--text-muted);">Passport & Mobility</span>
+                  <strong style="color: var(--text-primary);">Valid Passport, Fully Mobile</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Row 2: Certifications, full width below -->
+        <div class="card tilt-card" style="margin-top: 24px; padding: 26px;">
+          <h3 style="margin-bottom: 16px; font-size: 1.2rem; color: var(--accent-gold);">Certifications & Training</h3>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+            <div>
+              <strong style="color: var(--text-primary); font-size: 0.92rem;">Certificate of Proficiency in IT-ITeS Sector</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Awarded under Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY). Completed 1248 hours of training in Software Development with Trylogic Soft Solutions AP Pvt Ltd (2023).</p>
+            </div>
+            <div style="border-left: 1px solid var(--border-subtle); padding-left: 16px;">
+              <strong style="color: var(--text-primary); font-size: 0.92rem;">Web Application Security Workshop</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Participated in Web Application Security Workshop conducted by Kerala Police Cyberdome at Cyberpark Calicut.</p>
+            </div>
+            <div style="border-left: 1px solid var(--border-subtle); padding-left: 16px;">
+              <strong style="color: var(--text-primary); font-size: 0.92rem;">Industrial Visit – Web Development</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Attended Industrial Visit programme at Zion IT Company, Kozhikode.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 3: SKILLS ==================== -->
+    <section id="view-skills" class="page-view">
+      <div class="container section-padding">
+        
+        <div class="section-header">
+          <!-- <div class="section-tag">CORE SKILLS</div> -->
+          <!-- <h2>Core Skills & Tools</h2>
+          <p class="section-subtitle">Backend-focused stack with hands-on experience across hosting, design, and productivity tools.</p> -->
+        </div>
+
+        <div class="skills-grid">
+          
+          <div class="skill-card tilt-card reveal">
+            <div class="skill-header">
+              <div class="skill-icon">🐘</div>
+              <div>
+                <div class="skill-title">Laravel Framework</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Primary Specialty</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Secure APIs, workflows, and scalable backends using Eloquent ORM, authentication, and controller architecture.</p>
+            <div class="skill-tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">Eloquent ORM</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Authentication</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-1">
+            <div class="skill-header">
+              <div class="skill-icon">⚡</div>
+              <div>
+                <div class="skill-title">PHP Core</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Backend Logic</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Clean, maintainable logic with OOP principles and custom CMS integration.</p>
+            <div class="skill-tags">
+              <span class="tag">PHP</span>
+              <span class="tag">OOP</span>
+              <span class="tag">Form Handling</span>
+              <span class="tag">Session Security</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-2">
+            <div class="skill-header">
+              <div class="skill-icon">🗄️</div>
+              <div>
+                <div class="skill-title">MySQL Database</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Data Architecture</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Schema planning, query optimization, indexing, and migration scripts.</p>
+            <div class="skill-tags">
+              <span class="tag">MySQL</span>
+              <span class="tag">Schema Design</span>
+              <span class="tag">Query Optimization</span>
+              <span class="tag">Migrations</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-3">
+            <div class="skill-header">
+              <div class="skill-icon">🛠️</div>
+              <div>
+                <div class="skill-title">Git & Hosting</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">DevOps & Tools</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Version control and deployment on shared/cloud hosting environments.</p>
+            <div class="skill-tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">cPanel</span>
+              <span class="tag">Cloud Hosting</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-4">
+            <div class="skill-header">
+              <div class="skill-icon">🌐</div>
+              <div>
+                <div class="skill-title">JavaScript</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Interactive Frontends</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">AJAX handling, DOM manipulation, and dynamic UI functionality.</p>
+            <div class="skill-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">AJAX</span>
+              <span class="tag">DOM Manipulation</span>
+              <span class="tag">ES6+</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-5">
+            <div class="skill-header">
+              <div class="skill-icon">🎨</div>
+              <div>
+                <div class="skill-title">HTML & CSS</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Responsive UI</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Responsive layouts and modern UI styling with Vanilla CSS and Bootstrap.</p>
+            <div class="skill-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag">Responsive UI</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-1">
+            <div class="skill-header">
+              <div class="skill-icon">🤖</div>
+              <div>
+                <div class="skill-title">AI-Assisted Development</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Productivity Tools</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Using AI coding agents and cloud-based dev environments to speed up development and debugging.</p>
+            <div class="skill-tags">
+              <span class="tag">Antigravity</span>
+              <span class="tag">Claude Code</span>
+              <span class="tag">Cloud IDEs</span>
+              <span class="tag">Postman</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-2">
+            <div class="skill-header">
+              <div class="skill-icon">📝</div>
+              <div>
+                <div class="skill-title">WordPress & Elementor</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">CMS & Site Building</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Building and customizing WordPress sites with Elementor, plugins, and custom form handling.</p>
+            <div class="skill-tags">
+              <span class="tag">WordPress</span>
+              <span class="tag">Elementor</span>
+              <span class="tag">Plugins</span>
+              <span class="tag">CMS</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card reveal stagger-3">
+            <div class="skill-header">
+              <div class="skill-icon">🎯</div>
+              <div>
+                <div class="skill-title">Design & Social Media</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Content & Branding</span>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Creating graphics with Canva and managing social media content and posting schedules.</p>
+            <div class="skill-tags">
+              <span class="tag">Canva</span>
+              <span class="tag">Social Media Handling</span>
+              <span class="tag">Content Design</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 4: PROJECTS ==================== -->
+    <section id="view-projects" class="page-view">
+      <div class="container section-padding">
+        
+        <div class="section-header">
+          <!-- <div class="section-tag">COMMERCIAL PORTFOLIO</div> -->
+          <!-- <h2>Projects</h2> -->
+          <!-- <p class="section-subtitle">Real-world web applications developed by Surya, featuring food delivery admin panels, fleet management systems, and job portals.</p> -->
+        </div>
+
+        <!-- <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="backend">Backend & Admin</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack Laravel</button>
+        </div> -->
+
+        <div class="projects-grid" id="projects-container">
+          <!-- Dynamically Rendered via js/projects.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 5: EXPERIENCE & EDUCATION ==================== -->
+    <section id="view-experience" class="page-view">
+      <div class="container section-padding">
+        
+        <!-- <div class="section-header">
+          <div class="section-tag">SURYA'S CAREER PATH</div>
+          <h2>Professional Experience & Education</h2>
+          <p class="section-subtitle">Detailed breakdown of commercial roles, full-stack internships, academic background, and technical certifications.</p>
+        </div> -->
+
+        <div class="timeline">
+          
+          <!-- Experience 1 -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content tilt-card">
+              <div class="timeline-date">2024 - PRESENT</div>
+              <h3 class="timeline-role">Laravel Developer</h3>
+              <div class="timeline-company">Legere Technologies Pvt Ltd</div>
+              
+              <ul class="timeline-bullets">
+                <li>Developed and maintained dynamic web applications using Laravel, focusing on backend logic and clean, scalable architecture.</li>
+                <li>Integrated MySQL databases, optimized queries, and improved overall system performance through efficient backend workflows.</li>
+                <li>Built role-based access controls and custom administrative management panels.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="timeline-item reveal stagger-1">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content tilt-card">
+              <div class="timeline-date">2024</div>
+              <h3 class="timeline-role">Web Developer</h3>
+              <div class="timeline-company">Waey Corporate Communications</div>
+              
+              <ul class="timeline-bullets">
+                <li>Designed and developed responsive websites using HTML5, CSS3, JavaScript, and Bootstrap.</li>
+                <li>Ensured cross-device compatibility and optimized web performance for faster load times and improved UX.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="timeline-item reveal stagger-2">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content tilt-card">
+              <div class="timeline-date">2023 - 2024</div>
+              <h3 class="timeline-role">Python Full Stack Intern</h3>
+              <div class="timeline-company">Inmakes Infotech, Kochi</div>
+              
+              <ul class="timeline-bullets">
+                <li><strong>eCommerce Website (Cake Business):</strong> Designed and developed a dynamic eCommerce platform featuring product browsing, customization options, and payment gateway integration.</li>
+                <li><strong>Movie Website & Recommendation Platform:</strong> Built an interactive platform for discovering, sharing, and discussing movies. Enabled users to add new movies, comment, and maintain favorite lists.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="timeline-item reveal stagger-3">
+            <div class="timeline-dot" style="border-color: #38bdf8;"></div>
+            <div class="timeline-content tilt-card" style="border-color: rgba(56, 189, 248, 0.3);">
+              <div class="timeline-date" style="color: #38bdf8;">2020 - 2023</div>
+              <h3 class="timeline-role">Bachelor of Computer Science</h3>
+              <div class="timeline-company">Majlis Arts and Science College (Autonomous), under Calicut University</div>
+              
+              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 12px;">
+                Completed a comprehensive undergraduate program focused on software development, programming, and computer systems, gaining both theoretical and practical experience.
+              </p>
+
+              <div style="padding: 14px; background: rgba(8, 9, 12, 0.6); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-size: 0.88rem;">
+                <strong style="color: var(--accent-gold);">Final Year Degree Project: Face Unlock System using Micro-expression</strong>
+                <p style="margin-top: 4px; color: var(--text-muted);">Developed a secure face unlock system integrating HTML, CSS, JavaScript, and Python. The system enhances traditional facial recognition by adding a micro-expression-based verification step during user registration, helping prevent spoofing and improving accuracy.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 6: CONTACT ==================== -->
+    <section id="view-contact" class="page-view">
+      <div class="container section-padding">
+        
+        <!-- <div class="section-header">
+          <div class="section-tag">CONNECT WITH SURYA</div>
+          <h2>Looking for a Skilled Laravel Developer?</h2>
+          <p class="section-subtitle">Surya is actively open for opportunities in Dubai, Abu Dhabi, UAE, or Global Remote & Relocation positions. Get in touch directly!</p>
+        </div> -->
+
+        <div class="contact-grid">
+          
+          <div class="contact-info-card tilt-card reveal-left">
+            <h3 style="margin-bottom: 16px;">Contact Directly</h3>
+            <p style="margin-bottom: 24px; font-size: 0.95rem;">Feel free to reach out directly for job inquiries, technical interviews, or recruitment calls.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 30px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(226, 192, 141, 0.1); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">📧</div>
+                <div>
+                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Surya's Direct Email</span>
+                  <a href="mailto:suryasreeni18@gmail.com" style="font-weight: 600; color: var(--text-primary);">suryasreeni18@gmail.com</a>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(226, 192, 141, 0.1); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">📱</div>
+                <div>
+                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Phone</span>
+                  <a href="tel:+971541445421" style="font-weight: 600; color: var(--text-primary);">+971 54 144 5421</a>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; justify-content: center; color: #34d399;">💬</div>
+                <div>
+                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">WhatsApp Direct (Recruiters)</span>
+                  <a href="https://wa.me/971541445421" target="_blank" style="font-weight: 600; color: #34d399;">Chat via WhatsApp ➔</a>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(226, 192, 141, 0.1); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">📍</div>
+                <div>
+                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Location & Target Scope</span>
+                  <span style="font-weight: 600; color: var(--text-primary);">• Target: UAE & Global Roles</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Contact Form -->
+          <div class="card tilt-card reveal-right">
+            <h3 style="margin-bottom: 20px;">Send Job Opportunity</h3>
+
+            <div id="form-alert" style="display: none; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; margin-bottom: 20px;"></div>
+
+            <form id="contact-form">
+              <div class="form-group">
+                <label class="form-label" for="form-name">Your Full Name *</label>
+                <input type="text" id="form-name" class="form-input" placeholder="e.g. HR / Technical Recruiter" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-email">Work Email *</label>
+                <input type="email" id="form-email" class="form-input" placeholder="e.g. hr@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-company">Company / Location (UAE or Global)</label>
+                <input type="text" id="form-company" class="form-input" placeholder="e.g. Dubai / Remote Tech Firm">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-message">Job Opportunity Details *</label>
+                <textarea id="form-message" class="form-textarea" rows="4" placeholder="Hello Surya, we have an open PHP Laravel position..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <span>Submit Job Inquiry </span> ➔
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">S</div>
+            <span>SURYA<span class="text-gold"> T</span></span>
+          </div>
+          <p style="width:400px;margin-top: 20px;">PHP Laravel Developer, open to UAE and remote opportunities. Get in touch.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title" style="color: var(--text-primary); margin-bottom: 16px;">Navigation</h4>
+          <div class="footer-links" style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience & Education</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title" style="color: var(--text-primary); margin-bottom: 16px;">Availability</h4>
+          <div class="footer-links" style="display: flex; flex-direction: column; gap: 8px;">
+            
+            <span style="color: #34d399; font-size: 0.9rem;">● Notice Period: Immediate</span>
+            <span style="color: var(--accent-gold); font-size: 0.9rem;">● Preferred: UAE & Remote</span>
+            <a href="#contact" class="text-gold" style="margin-top: 8px;">Get in Touch ➔</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Surya. All Rights Reserved.</span>
+        <span>PHP Laravel Developer • 2 Years Experience •UAE / Global</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- System Architecture Modal -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProjectModal()">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Printable Resume / CV Modal -->
+  <div class="modal-overlay" id="resume-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeResumeModal()">✕</button>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="font-size: 1.5rem;">Surya - Curriculum Vitae</h2>
+          <span style="color: var(--accent-gold); font-size: 0.85rem;">PHP Laravel Developer (2 Years Experience) • UAE & Global Job Seeking</span>
+        </div>
+        <button onclick="window.print()" class="btn btn-sm btn-primary">🖨️ Print / Save PDF</button>
+      </div>
+
+      <div style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+        <h4 style="color: var(--text-primary); margin-bottom: 8px;">Professional Summary</h4>
+        <p style="margin-bottom: 16px;">Computer Science graduate with two years of hands-on experience in designing and developing high-performance web applications using Laravel. Focused on writing clean, maintainable code while building backend systems that are reliable, secure, and optimized for real-world use.</p>
+
+        <h4 style="color: var(--text-primary); margin-bottom: 8px;">Technical Skills</h4>
+        <p style="margin-bottom: 16px;">Laravel, PHP, MySQL, JavaScript, HTML5, CSS3, Bootstrap, RESTful APIs, Git, GitHub, Web Hosting, Performance Optimization.</p>
+
+        <h4 style="color: var(--text-primary); margin-bottom: 8px;">Work History</h4>
+        <p style="margin-bottom: 6px;"><strong>Laravel Developer</strong> — Legere Technologies Pvt Ltd (2024 – Present)</p>
+        <p style="margin-bottom: 6px;"><strong>Web Developer</strong> — Waey Corporate Communications (2024)</p>
+        <p style="margin-bottom: 16px;"><strong>Python Full Stack Intern</strong> — Inmakes Infotech, Kochi (2023 – 2024)</p>
+
+        <h4 style="color: var(--text-primary); margin-bottom: 8px;">Education & Certifications</h4>
+        <p style="margin-bottom: 4px;"><strong>Bachelor of Computer Science (2020 – 2023)</strong> — Majlis Arts and Science College (Autonomous), Calicut University.</p>
+        <p style="margin-bottom: 4px;"><strong>Certificate of Proficiency in IT-ITeS Sector (1248 Hours)</strong> — DDU-GKY & Trylogic Soft Solutions.</p>
+        <p style="margin-bottom: 16px;"><strong>Web Application Security Workshop</strong> — Kerala Police Cyberdome.</p>
+
+        <h4 style="color: var(--text-primary); margin-bottom: 8px;">Mobility & Readiness Status</h4>
+        <p>Immediate availability (0-day notice period), valid passport ready for UAE employment visa processing or Global Remote positions.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Core Scripts -->
+  <script src="js/animations.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/app.js"></script>
+<!-- Profile Photo Modal -->
+<div class="photo-modal" id="photo-modal" onclick="closePhotoModal()">
+  <div class="photo-modal-content" onclick="event.stopPropagation()">
+    <button class="photo-modal-close" onclick="closePhotoModal()">✕</button>
+    <img src="photo1.jpg" alt="Surya T" class="full-profile-photo">
+  </div>
+</div>
+<script>
+function openPhotoModal(event) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  document.getElementById('photo-modal').classList.add('active');
+}
+
+function closePhotoModal() {
+  document.getElementById('photo-modal').classList.remove('active');
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closePhotoModal();
+  }
+});
+</script>
+</body>
+</html>
