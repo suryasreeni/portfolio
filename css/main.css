@@ -163,13 +163,16 @@ a {
 /* Layout Container */
 .container {
   width: 100%;
-  max-width: 1260px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-left: 32px;
+  padding-right: 32px;
+  box-sizing: border-box;
 }
 
 .section-padding {
-  padding: 120px 0;
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
 .text-gold {
@@ -222,16 +225,26 @@ a {
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  width: 100%;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .logo-icon {
@@ -358,40 +371,6 @@ a {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-
-@media (max-width: 992px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-}
-
-@media (max-width: 768px) {
-  .nav-links {
-    position: fixed;
-    top: var(--nav-height);
-    right: -100%;
-    width: 290px;
-    height: calc(100vh - var(--nav-height));
-    background: var(--bg-primary);
-    border-left: 1px solid var(--border-subtle);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 40px 24px;
-    gap: 24px;
-    transition: right var(--transition-normal);
-  }
-
-  .nav-links.open {
-    right: 0;
-  }
-
-  .mobile-toggle {
-    display: block;
-  }
-
-  .uae-badge {
-    display: none;
-  }
+  flex-wrap: wrap;
+  gap: 12px;
 }

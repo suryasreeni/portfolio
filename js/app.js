@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbarScroll();
   initMobileMenu();
   initTypewriter();
+  initHeroTyping();
 });
 
 /* Router for Dynamic View Switching & Hash Navigation */
@@ -76,16 +77,50 @@ function initNavbarScroll() {
   });
 }
 
-/* Mobile Navigation Toggle */
+/* Mobile Navigation Toggle & Backdrop */
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobile-toggle');
   const navMenu = document.getElementById('nav-menu');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+
+  function setMenuState(open) {
+    if (navMenu) navMenu.classList.toggle('open', open);
+    if (backdrop) backdrop.classList.toggle('active', open);
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('active', open);
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.innerHTML = open ? '✕' : '☰';
+    }
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
 
   if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !navMenu.classList.contains('open');
+      setMenuState(willOpen);
     });
   }
+
+  if (backdrop) {
+    backdrop.addEventListener('click', () => {
+      setMenuState(false);
+    });
+  }
+
+  // Close menu when tapping any navigation link
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      setMenuState(false);
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu && navMenu.classList.contains('open')) {
+      setMenuState(false);
+    }
+  });
 }
 
 /* Interactive Laravel Controller Typewriter & Execution Simulator */
@@ -233,4 +268,53 @@ function openResumeModal() {
 function closeResumeModal() {
   const modal = document.getElementById('resume-modal');
   if (modal) modal.classList.remove('active');
+}
+
+/* Hero Title Dynamic Typing Animation */
+function initHeroTyping() {
+  const typingText = document.querySelector(".typing-text");
+  if (!typingText) return;
+
+  const designations = [
+    "PHP Developer",
+    "Backend Developer",
+    "Laravel Developer",
+    "Web Developer",
+    "Web Application Developer"
+  ];
+
+  let designationIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    const currentText = designations[designationIndex];
+
+    if (!isDeleting) {
+      typingText.textContent = currentText.substring(0, charIndex + 1);
+      charIndex++;
+
+      if (charIndex === currentText.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1800);
+        return;
+      }
+    } else {
+      typingText.textContent = currentText.substring(0, charIndex - 1);
+      charIndex--;
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        designationIndex++;
+
+        if (designationIndex >= designations.length) {
+          designationIndex = 0;
+        }
+      }
+    }
+
+    setTimeout(typeEffect, isDeleting ? 60 : 100);
+  }
+
+  typeEffect();
 }

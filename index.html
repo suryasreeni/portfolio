@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
   <!-- Three.js 3D WebGL Library for 3D Mesh Particle Graphics -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -22,6 +23,9 @@
   <!-- Top Reading Scroll Progress Bar -->
   <div id="scroll-progress"></div>
 
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+
   <!-- Background Ambient Mesh & Interactive 3D Canvas -->
   <canvas id="bg-canvas"></canvas>
   <div class="ambient-glow"></div>
@@ -30,83 +34,10 @@
   <!-- Header Navigation Bar -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-     <a href="#home" class="logo">
-  <img src="photo1.jpg" alt="Surya T" class="logo-image" onclick="openPhotoModal(event)">
-  <span>SURYA<span class="text-gold"> T</span></span>
-</a>
-
-
-<style>
- /* Clickable Profile Photo */
-.logo-image {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.logo-image:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(226, 190, 120, 0.4);
-}
-
-/* Photo Modal */
-.photo-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 20px;
-  backdrop-filter: blur(6px);
-}
-
-.photo-modal.active {
-  display: flex;
-}
-
-.photo-modal-content {
-  position: relative;
-  max-width: 450px;
-  width: 100%;
-  animation: photoZoom 0.3s ease;
-}
-
-.full-profile-photo {
-  width: 100%;
-  max-height: 80vh;
-  object-fit: contain;
-  display: block;
-  border-radius: 8px;
-}
-
-.photo-modal-close {
-  position: absolute;
-  top: -45px;
-  right: 0;
-  border: none;
-  background: transparent;
-  color: white;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-@keyframes photoZoom {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-</style>
+      <a href="#home" class="logo">
+        <img src="photo1.jpg" alt="Surya T" class="logo-image" onclick="openPhotoModal(event)">
+        <span>SURYA<span class="text-gold"> T</span></span>
+      </a>
 
       <nav class="nav-links" id="nav-menu">
         <a href="#home" class="nav-link active">Home</a>
@@ -117,7 +48,7 @@
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <div style="display: flex; align-items: center; gap: 16px;">
+      <div class="nav-right-actions">
         <div class="uae-badge">
           <span class="pulse-dot"></span>
           <span> UAE🌍</span>
@@ -134,160 +65,48 @@
 
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="page-view active-view">
-      <div class="container section-padding" style="padding-top: 60px;">
+      <div class="container section-padding">
         
-        <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 50px; align-items: center;" class="hero-grid">
+        <div class="hero-grid">
           
           <!-- Hero Text -->
-          <div class="reveal-left">
-            <!-- <div class="section-tag">
-              SURYA • PHP 8.3 & LARAVEL SPECIALIST (2 YRS EXP) • BASED IN INDIA 🇮🇳
-            </div> -->
-
-           <h1 class="hero-title">
-    <span class="typing-text"></span>
-    <span class="typing-cursor">|</span>
-</h1>
-<style>
-  /* Clickable Profile Photo */
-.logo-image {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.logo-image:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(226, 190, 120, 0.4);
-}
-
-/* Photo Modal */
-.photo-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 20px;
-  backdrop-filter: blur(6px);
-}
-
-.photo-modal.active {
-  display: flex;
-}
-
-.photo-modal-content {
-  position: relative;
-  max-width: 450px;
-  width: 100%;
-  animation: photoZoom 0.3s ease;
-}
-
-.full-profile-photo {
-  width: 100%;
-  max-height: 80vh;
-  object-fit: contain;
-  display: block;
-  border-radius: 8px;
-}
-
-.photo-modal-close {
-  position: absolute;
-  top: -45px;
-  right: 0;
-  border: none;
-  background: transparent;
-  color: white;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-@keyframes photoZoom {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-</style>
-<script>
-const designations = [
-    "PHP Developer",
-    "Backend Developer",
-    "Laravel Developer",
-    "Web Developer",
-    "Web Application Developer"
-];
-
-const typingText = document.querySelector(".typing-text");
-
-let designationIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function typeEffect() {
-    const currentText = designations[designationIndex];
-
-    if (!isDeleting) {
-        typingText.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
-
-        if (charIndex === currentText.length) {
-            isDeleting = true;
-            setTimeout(typeEffect, 1800);
-            return;
-        }
-    } else {
-        typingText.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-
-        if (charIndex === 0) {
-            isDeleting = false;
-            designationIndex++;
-
-            if (designationIndex >= designations.length) {
-                designationIndex = 0;
-            }
-        }
-    }
-
-    setTimeout(typeEffect, isDeleting ? 60 : 100);
-}
-
-typeEffect();
-</script>
-
-            <p style="font-size: 1.0rem; margin-bottom: 32px; line-height: 1.7;">
-              I'm <strong>Surya,</strong> a Computer Science graduate turning code into scalable, real-world products. Over the past 2 years, I've architected high-performance web applications with <strong>Laravel, PHP, MySQL, and RESTful APIs</strong>, shipping everything from live tracking systems to e-commerce platforms that handle real users every day. Now looking to bring that momentum to a team in <strong>Dubai, Abu Dhabi, the UAE, or fully remote open to relocation</strong>.
-            </p>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 42px;">
-              <a href="#projects" class="btn btn-primary">
-                <span>View Portfolio Projects</span> ➔
-              </a>
-              <button onclick="openWhatsAppConnect()" class="btn btn-outline">
-                <span>💬 Direct WhatsApp Chat</span>
-              </button>
-              <button onclick="openResumeModal()" class="btn btn-outline">
-                <span>📄 View Resume / CV</span>
-              </button>
+          <div class="reveal-left hero-text-col">
+            <div class="hero-tag">
+              <span class="hero-tag-dot"></span>
+              <span>PHP 8.3 & LARAVEL SPECIALIST (2 YRS EXP)</span>
             </div>
 
-            <div class="animated-gradient-border">
-              <div style="padding: 18px 22px; background: rgba(13, 15, 22, 0.95); border-radius: var(--radius-lg); display: flex; align-items: center; gap: 16px; font-size: 0.92rem;">
-                <span style="font-size: 1.6rem;">✈️</span>
-                <div>
-                  <strong style="color: var(--text-primary);">Availability & Mobility Status:</strong>
-<span style="color: var(--text-secondary); display: block;">Based in India • Available for UAE / Overseas Relocation • Immediate Joiner • Valid Passport</span>
+            <h1 class="hero-title">
+              Hi, I'm <span class="text-gold">Surya</span>
+              <span class="hero-typing-wrap">
+                <span class="typing-text"></span><span class="typing-cursor">|</span>
+              </span>
+            </h1>
+
+            <p class="hero-description">
+              A Computer Science graduate turning code into scalable, real-world products. Over the past 2 years, I've architected high-performance web applications with <strong>Laravel, PHP, MySQL, and RESTful APIs</strong>, shipping everything from live tracking systems to e-commerce platforms that handle real users every day. Now looking to bring that momentum to a team in <strong>Dubai, Abu Dhabi, the UAE, or fully remote open to relocation</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary btn-hero-main">
+                <span>View Portfolio Projects</span> ➔
+              </a>
+              <div class="hero-action-subgroup">
+                <button onclick="openWhatsAppConnect()" class="btn btn-outline btn-hero-sub">
+                  <span>💬 WhatsApp Chat</span>
+                </button>
+                <button onclick="openResumeModal()" class="btn btn-outline btn-hero-sub">
+                  <span>📄 View Resume / CV</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="animated-gradient-border availability-banner">
+              <div class="availability-card">
+                <span class="availability-icon">✈️</span>
+                <div class="availability-info">
+                  <strong>Availability & Mobility Status:</strong>
+                  <span>Based in India • Available for UAE / Overseas Relocation • Immediate Joiner • Valid Passport</span>
                 </div>
               </div>
             </div>
@@ -321,18 +140,16 @@ typeEffect();
         </div>
 
         <!-- Animated Stats Counter Cards -->
-        <div class="reveal" style="margin-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+        <div class="reveal hero-stats-grid">
           
-          <div class="card tilt-card" style="text-align: center; padding: 26px;">
-            <div style="font-family: var(--font-heading); font-size: 2.9rem; font-weight: 800; color: var(--accent-gold);" data-counter="2" data-suffix="+ Years">0</div>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">Commercial PHP & Laravel Exp</p>
+          <div class="card tilt-card stat-card">
+            <div class="stat-number" data-counter="2" data-suffix="+ Years">0</div>
+            <p class="stat-label">Commercial PHP & Laravel Exp</p>
           </div>
 
-        
-
-          <div class="card tilt-card" style="text-align: center; padding: 26px;">
-            <div style="font-family: var(--font-heading); font-size: 2.9rem; font-weight: 800; color: var(--accent-gold);" data-counter="100" data-suffix="%">0</div>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">Relocation & Remote Readiness</p>
+          <div class="card tilt-card stat-card">
+            <div class="stat-number" data-counter="100" data-suffix="%">0</div>
+            <p class="stat-label">Relocation & Remote Readiness</p>
           </div>
 
         </div>
@@ -342,25 +159,25 @@ typeEffect();
 
 
     <!-- ==================== VIEW 2: ABOUT ==================== -->
-   <section id="view-about" class="page-view">
+    <section id="view-about" class="page-view">
       <div class="container section-padding">
         
         <div class="section-header"></div>
 
         <!-- Row 1: About + UAE Target, same height -->
-       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch;" class="about-grid">
+        <div class="about-grid">
           
-          <div class="card tilt-card reveal-left" style="margin: 0; box-sizing: border-box;">
-            <h3 style="margin-top: 0; margin-bottom: 16px; color: var(--accent-gold);">ABOUT</h3>
+          <div class="card tilt-card reveal-left">
+            <h3 class="about-card-title">ABOUT</h3>
             <p style="margin-bottom: 16px;">
               I'm Surya, a Computer Science graduate with two years of experience designing and developing high-performance web applications using Laravel. I focus on clean, maintainable code and backend systems built for real-world business use.
             </p>
-            <p style="margin-bottom: 20px;">
-              I've worked across diverse platforms  a food delivery admin panel, an employment exchange portal, a car rental management system, a ticketing analytics dashboard, and a creative agency platform  building expertise in backend architecture, MySQL database design, and role-based access control (RBAC).
+            <p>
+              I've worked across diverse platforms — a food delivery admin panel, an employment exchange portal, a car rental management system, a ticketing analytics dashboard, and a creative agency platform — building expertise in backend architecture, MySQL database design, and role-based access control (RBAC).
             </p>
           </div>
 
-          <div class="uae-relocation-card tilt-card reveal-right" style="grid-template-columns: 1fr; margin: 0; box-sizing: border-box;">
+          <div class="uae-relocation-card tilt-card reveal-right" style="grid-template-columns: 1fr; margin: 0;">
             <div>
               <div style="display: flex; align-items: center; gap: 10px; margin-top: 0; margin-bottom: 12px;">
                 <h3 style="font-size: 1.4rem; margin: 0;">UAE & Global Opportunity Target</h3>
@@ -370,17 +187,13 @@ typeEffect();
               </p>
 
               <div class="uae-stat-box">
-                <!-- <div class="uae-stat-item">
-                  <span style="color: var(--text-muted);">Current Location</span>
-                  <strong style="color: var(--text-primary);">India</strong>
-                </div> -->
                 <div class="uae-stat-item">
                   <span style="color: var(--text-muted);">Target Opportunities</span>
-                  <strong style="color: var(--accent-gold);">UAE (Dubai / Abu Dhabi) & Global</strong>
+                  <strong class="text-gold">UAE (Dubai / Abu Dhabi) & Global</strong>
                 </div>
                 <div class="uae-stat-item">
                   <span style="color: var(--text-muted);">Notice Period</span>
-                  <strong style="color: #34d399;">Immediate</strong>
+                  <strong class="text-emerald">Immediate</strong>
                 </div>
                 <div class="uae-stat-item">
                   <span style="color: var(--text-muted);">Passport & Mobility</span>
@@ -393,28 +206,27 @@ typeEffect();
         </div>
 
         <!-- Row 2: Certifications, full width below -->
-        <div class="card tilt-card" style="margin-top: 24px; padding: 26px;">
-          <h3 style="margin-bottom: 16px; font-size: 1.2rem; color: var(--accent-gold);">Certifications & Training</h3>
+        <div class="card tilt-card cert-card-wrapper">
+          <h3 class="cert-title">Certifications & Training</h3>
           
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
-            <div>
-              <strong style="color: var(--text-primary); font-size: 0.92rem;">Certificate of Proficiency in IT-ITeS Sector</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Awarded under Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY). Completed 1248 hours of training in Software Development with Trylogic Soft Solutions AP Pvt Ltd (2023).</p>
+          <div class="certifications-grid">
+            <div class="cert-item">
+              <strong class="cert-item-title">Certificate of Proficiency in IT-ITeS Sector</strong>
+              <p class="cert-item-desc">Awarded under Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY). Completed 1248 hours of training in Software Development with Trylogic Soft Solutions AP Pvt Ltd (2023).</p>
             </div>
-            <div style="border-left: 1px solid var(--border-subtle); padding-left: 16px;">
-              <strong style="color: var(--text-primary); font-size: 0.92rem;">Web Application Security Workshop</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Participated in Web Application Security Workshop conducted by Kerala Police Cyberdome at Cyberpark Calicut.</p>
+            <div class="cert-item">
+              <strong class="cert-item-title">Web Application Security Workshop</strong>
+              <p class="cert-item-desc">Participated in Web Application Security Workshop conducted by Kerala Police Cyberdome at Cyberpark Calicut.</p>
             </div>
-            <div style="border-left: 1px solid var(--border-subtle); padding-left: 16px;">
-              <strong style="color: var(--text-primary); font-size: 0.92rem;">Industrial Visit – Web Development</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Attended Industrial Visit programme at Zion IT Company, Kozhikode.</p>
+            <div class="cert-item">
+              <strong class="cert-item-title">Industrial Visit – Web Development</strong>
+              <p class="cert-item-desc">Attended Industrial Visit programme at Zion IT Company, Kozhikode.</p>
             </div>
           </div>
         </div>
 
       </div>
     </section>
-
 
     <!-- ==================== VIEW 3: SKILLS ==================== -->
     <section id="view-skills" class="page-view">
@@ -709,36 +521,36 @@ typeEffect();
             <h3 style="margin-bottom: 16px;">Contact Directly</h3>
             <p style="margin-bottom: 24px; font-size: 0.95rem;">Feel free to reach out directly for job inquiries, technical interviews, or recruitment calls.</p>
 
-            <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 30px;">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(226, 192, 141, 0.1); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">📧</div>
+            <div class="contact-info-list">
+              <div class="contact-item">
+                <div class="contact-icon">📧</div>
                 <div>
-                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Surya's Direct Email</span>
-                  <a href="mailto:suryasreeni18@gmail.com" style="font-weight: 600; color: var(--text-primary);">suryasreeni18@gmail.com</a>
+                  <span class="contact-label">Surya's Direct Email</span>
+                  <a href="mailto:suryasreeni18@gmail.com" class="contact-link">suryasreeni18@gmail.com</a>
                 </div>
               </div>
 
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(226, 192, 141, 0.1); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">📱</div>
+              <div class="contact-item">
+                <div class="contact-icon">📱</div>
                 <div>
-                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Phone</span>
-                  <a href="tel:+971541445421" style="font-weight: 600; color: var(--text-primary);">+971 54 144 5421</a>
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+971541445421" class="contact-link">+971 54 144 5421</a>
                 </div>
               </div>
 
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; justify-content: center; color: #34d399;">💬</div>
+              <div class="contact-item">
+                <div class="contact-icon emerald">💬</div>
                 <div>
-                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">WhatsApp Direct (Recruiters)</span>
-                  <a href="https://wa.me/971541445421" target="_blank" style="font-weight: 600; color: #34d399;">Chat via WhatsApp ➔</a>
+                  <span class="contact-label">WhatsApp Direct (Recruiters)</span>
+                  <a href="https://wa.me/971541445421" target="_blank" class="contact-link emerald">Chat via WhatsApp ➔</a>
                 </div>
               </div>
 
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(226, 192, 141, 0.1); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-gold);">📍</div>
+              <div class="contact-item">
+                <div class="contact-icon">📍</div>
                 <div>
-                  <span style="font-size: 0.8rem; color: var(--text-muted); display: block;">Location & Target Scope</span>
-                  <span style="font-weight: 600; color: var(--text-primary);">• Target: UAE & Global Roles</span>
+                  <span class="contact-label">Location & Target Scope</span>
+                  <span class="contact-link">• Target: UAE & Global Roles</span>
                 </div>
               </div>
             </div>
@@ -797,7 +609,7 @@ typeEffect();
             <div class="logo-icon">S</div>
             <span>SURYA<span class="text-gold"> T</span></span>
           </div>
-          <p style="width:400px;margin-top: 20px;">PHP Laravel Developer, open to UAE and remote opportunities. Get in touch.</p>
+          <p class="footer-desc">PHP Laravel Developer, open to UAE and remote opportunities. Get in touch.</p>
         </div>
 
         <div>
@@ -824,7 +636,7 @@ typeEffect();
 
       <div class="footer-bottom">
         <span>&copy; 2026 Surya. All Rights Reserved.</span>
-        <span>PHP Laravel Developer • 2 Years Experience •UAE / Global</span>
+        <span>PHP Laravel Developer • 2 Years Experience • UAE / Global</span>
       </div>
     </div>
   </footer>
