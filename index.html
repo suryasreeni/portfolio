@@ -83,10 +83,9 @@
               </span>
             </h1>
 
-            <p class="hero-description">
-  PHP Laravel Developer with 2+ years of professional experience building scalable, secure, and high-performance web applications. Skilled in <strong>Laravel, PHP, MySQL, and RESTful APIs</strong>, with hands-on experience developing robust backend systems, e-commerce platforms, tracking solutions, and business-focused applications designed for real-world use.
+           <p class="hero-description">
+  PHP Laravel Developer with 2+ years of professional experience building scalable, secure, and high performance web applications. Skilled in <strong>Laravel, PHP, MySQL, RESTful APIs, third party integrations, and payment gateways</strong>, with hands on experience developing robust backend systems, e commerce platforms, tracking solutions, and business focused applications. Experienced in <strong>server hosting, deployment, application maintenance, troubleshooting, and performance optimization</strong>, delivering reliable solutions designed for real world business needs.
 </p>
-
 
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary btn-hero-main">
@@ -191,7 +190,7 @@
     <div class="uae-stat-box">
       <div class="uae-stat-item">
         <span style="color: var(--text-muted);">Target Opportunities</span>
-        <strong class="text-gold">PHP Laravel Developer Roles</strong>
+        <strong class="text-gold">Web Developer, Backend Developer, or PHP Laravel Developer</strong>
       </div>
 
       <div class="uae-stat-item">
@@ -447,10 +446,14 @@
               <div class="timeline-company">Legere Technologies Pvt Ltd</div>
               
               <ul class="timeline-bullets">
-                <li>Developed and maintained dynamic web applications using Laravel, focusing on backend logic and clean, scalable architecture.</li>
-                <li>Integrated MySQL databases, optimized queries, and improved overall system performance through efficient backend workflows.</li>
-                <li>Built role-based access controls and custom administrative management panels.</li>
-              </ul>
+  <li>Developed and maintained dynamic web applications using Laravel, focusing on backend logic, API development, and clean, scalable architecture.</li>
+  <li>Integrated MySQL databases, optimized queries, and improved overall system performance through efficient backend workflows.</li>
+  <li>Built and integrated RESTful APIs and third party services to connect applications with external platforms and business systems.</li>
+  <li>Integrated third party payment gateways and implemented secure payment processing workflows.</li>
+  <li>Built role-based access controls and custom administrative management panels to support different user roles and business operations.</li>
+  <li>Managed application deployment, server hosting, domain, cPanel, and production environment configurations.</li>
+  <li>Provided ongoing application maintenance, troubleshooting, bug fixing, performance optimization, and production support.</li>
+</ul>
             </div>
           </div>
 
@@ -717,6 +720,59 @@ function closePhotoModal() {
 document.addEventListener('keydown', function(event) {
   if (event.key === 'Escape') {
     closePhotoModal();
+  }
+});
+</script>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const alertBox = document.getElementById('form-alert');
+  const submitBtn = this.querySelector('button[type="submit"]');
+  const originalBtnHTML = submitBtn.innerHTML;
+
+  const payload = {
+    name: document.getElementById('form-name').value.trim(),
+    email: document.getElementById('form-email').value.trim(),
+    company: document.getElementById('form-company').value.trim(),
+    message: document.getElementById('form-message').value.trim()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span>Sending...</span>';
+
+  try {
+    const res = await fetch('send-mail.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    alertBox.style.display = 'block';
+    if (data.success) {
+      alertBox.style.background = '#e6f7ed';
+      alertBox.style.color = '#1a7f4b';
+      alertBox.style.border = '1px solid #1a7f4b33';
+      alertBox.textContent = "Thanks! Your message has been sent — I'll get back to you soon.";
+      document.getElementById('contact-form').reset();
+    } else {
+      alertBox.style.background = '#fdeceb';
+      alertBox.style.color = '#c0392b';
+      alertBox.style.border = '1px solid #c0392b33';
+      alertBox.textContent = data.error || 'Something went wrong. Please try again.';
+    }
+  } catch (err) {
+    alertBox.style.display = 'block';
+    alertBox.style.background = '#fdeceb';
+    alertBox.style.color = '#c0392b';
+    alertBox.style.border = '1px solid #c0392b33';
+    alertBox.textContent = 'Network error. Please try again later.';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnHTML;
   }
 });
 </script>
