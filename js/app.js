@@ -261,8 +261,7 @@ function switchSnippet(key) {
 
 /* Resume Modal Handlers */
 function openResumeModal() {
-  const modal = document.getElementById('resume-modal');
-  if (modal) modal.classList.add('active');
+  window.open('Surya T.pdf', '_blank');
 }
 
 function closeResumeModal() {
