@@ -512,18 +512,12 @@
     </section>
 
 
-    <!-- ==================== VIEW 6: CONTACT ==================== -->
+       <!-- ==================== VIEW 6: CONTACT ==================== -->
     <section id="view-contact" class="page-view">
       <div class="container section-padding">
-        
-        <!-- <div class="section-header">
-          <div class="section-tag">CONNECT WITH SURYA</div>
-          <h2>Looking for a Skilled Laravel Developer?</h2>
-          <p class="section-subtitle">Surya is actively open for opportunities in Dubai, Abu Dhabi, UAE, or Global Remote & Relocation positions. Get in touch directly!</p>
-        </div> -->
 
-        <div class="contact-grid">
-          
+        <div class="contact-grid" style="grid-template-columns: 1fr;">
+
           <div class="contact-info-card tilt-card reveal-left">
             <h3 style="margin-bottom: 16px;">Contact Directly</h3>
             <p style="margin-bottom: 24px; font-size: 0.95rem;">Feel free to reach out directly for job inquiries, technical interviews, or recruitment calls.</p>
@@ -562,39 +556,10 @@
               </div>
             </div>
 
-          </div>
+            <button onclick="openWhatsAppConnect()" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+              <span>💬 Chat on WhatsApp Now</span> ➔
+            </button>
 
-          <!-- Contact Form -->
-          <div class="card tilt-card reveal-right">
-            <h3 style="margin-bottom: 20px;">Send Job Opportunity</h3>
-
-            <div id="form-alert" style="display: none; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; margin-bottom: 20px;"></div>
-
-            <form id="contact-form">
-              <div class="form-group">
-                <label class="form-label" for="form-name">Your Full Name *</label>
-                <input type="text" id="form-name" class="form-input" placeholder="e.g. HR / Technical Recruiter" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="form-email">Work Email *</label>
-                <input type="email" id="form-email" class="form-input" placeholder="e.g. hr@company.com" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="form-company">Company / Location (UAE or Global)</label>
-                <input type="text" id="form-company" class="form-input" placeholder="e.g. Dubai / Remote Tech Firm">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="form-message">Job Opportunity Details *</label>
-                <textarea id="form-message" class="form-textarea" rows="4" placeholder="Hello Surya, we have an open PHP Laravel position..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <span>Submit Job Inquiry </span> ➔
-              </button>
-            </form>
           </div>
 
         </div>
@@ -724,57 +689,6 @@ document.addEventListener('keydown', function(event) {
 });
 </script>
 
-<script>
-document.getElementById('contact-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
 
-  const alertBox = document.getElementById('form-alert');
-  const submitBtn = this.querySelector('button[type="submit"]');
-  const originalBtnHTML = submitBtn.innerHTML;
-
-  const payload = {
-    name: document.getElementById('form-name').value.trim(),
-    email: document.getElementById('form-email').value.trim(),
-    company: document.getElementById('form-company').value.trim(),
-    message: document.getElementById('form-message').value.trim()
-  };
-
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<span>Sending...</span>';
-
-  try {
-    const res = await fetch('send-mail.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    const data = await res.json();
-
-    alertBox.style.display = 'block';
-    if (data.success) {
-      alertBox.style.background = '#e6f7ed';
-      alertBox.style.color = '#1a7f4b';
-      alertBox.style.border = '1px solid #1a7f4b33';
-      alertBox.textContent = "Thanks! Your message has been sent — I'll get back to you soon.";
-      document.getElementById('contact-form').reset();
-    } else {
-      alertBox.style.background = '#fdeceb';
-      alertBox.style.color = '#c0392b';
-      alertBox.style.border = '1px solid #c0392b33';
-      alertBox.textContent = data.error || 'Something went wrong. Please try again.';
-    }
-  } catch (err) {
-    alertBox.style.display = 'block';
-    alertBox.style.background = '#fdeceb';
-    alertBox.style.color = '#c0392b';
-    alertBox.style.border = '1px solid #c0392b33';
-    alertBox.textContent = 'Network error. Please try again later.';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalBtnHTML;
-  }
-});
-</script>
 </body>
 </html>
