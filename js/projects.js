@@ -4,37 +4,183 @@
 
 const PROJECTS = [
   {
+    id: 'goda-admin',
+    category: 'backend',
+    title: 'Goda – Food Delivery Admin Panel',
+    badge: 'Laravel + PHP',
+    shortDesc: 'A Laravel-based admin panel powering a food delivery app, managing orders, stores, delivery partners, and real-time operations.',
+    tags: [
+    'Laravel',
+    'PHP',
+    'API Integration',
+    'MySQL',
+    'Order Management',
+    'Admin Panel',
+    'Firebase Notifications',
+    'Report Management',
+    'Role-Based Access Control'
+],
+    images: [
+      'project/goda1.jpg',
+      'project/goda2.png'
+      
+    ],
+    image: 'project/goda1.jpg',
+    link: 'https://play.google.com/store/apps/details?id=com.goda',
+    linkLabel: 'View App'
+  },
+  {
     id: 'oddesco-bus-tracking',
     category: 'backend',
     title: 'Oddesco – School Bus Tracking System',
     badge: 'Laravel + MySQL + REST API',
     shortDesc: 'A school bus tracking and transportation management system with live location tracking, route management, and role-based access for schools, drivers, and parents.',
-    tags: ['Laravel', 'REST API', 'MySQL', 'Live Location Tracking', 'Route Management', 'Push Notifications']
+    tags: ['Laravel', 'REST API', 'MySQL', 'Live Location Tracking', 'Route Management', 'Push Notifications','payment integration'],
+    images: [
+      'project/oddesco_1.png',
+      'project/oddesco_2.png',
+      'project/oddesco_3.png'
+    ],
+    image: 'project/oddesco_1.png',
   },
   {
-    id: 'device-repair-system',
-    category: 'fullstack',
-    title: 'Tekbuddy - Device Repair Management System',
-    badge: 'Laravel + PHP + Bootstrap',
-    shortDesc: 'A repair booking and workflow management platform handling device intake, technician assignment, status tracking, and admin oversight across the full repair lifecycle.',
-    tags: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'Workflow Management', 'Status Tracking']
+   id: 'device-repair-system',
+category: 'fullstack',
+title: 'Tekbuddy - Device Repair & Gadget E-commerce Platform(UAE)',
+badge: 'Laravel + PHP + Bootstrap',
+shortDesc: 'Features include product listings, shopping cart, Paymob payment gateway integration, technician assignment, repair status tracking, and centralized admin management.',
+tags: [
+'Laravel',
+'PHP',
+'MySQL',
+'Bootstrap',
+'E-commerce',
+'Gadget Shopping',
+'Paymob Payment Gateway',
+'Repair Management',
+'UAE'
+],
+    images: [
+      'project/tekbuddy3.png',
+      'project/tekbuddy2.png',
+      'project/tekbuddy1.png'
+    ],
+    image: 'project/tekbuddy3.png',
+    link: 'https://tekbuddy.online/',
+    linkLabel: 'View Website'
   },
+  
+
+{
+  id: 'sarge-energy-ecommerce',
+  category: 'fullstack',
+  title: 'Sarge Energy Co. - E-commerce & Admin Dashboard',
+  badge: 'Laravel + PHP + MySQL',
+  shortDesc: 'Developed an e-commerce platform and comprehensive admin dashboard for managing products, categories, brands, customers, sales, and sellers. The dashboard includes sales analytics, reporting, inventory management, and website configuration features.',
+  tags: [
+    'Laravel',
+    'PHP',
+    'MySQL',
+    'E-commerce',
+    'Admin Dashboard',
+    'Product Management',
+    'Inventory Management',
+    'Sales Analytics',
+    'Customer Management',
+    'Seller Management'
+  ],
+  images: [
+    'project/sarge4.png',
+    'project/sarge1.png',
+    'project/sarge2.png',
+    'project/sarge3.png',
+    'project/sarge5.png'
+  ],
+  image: 'project/sarge4.png',
+  link: 'https://sargeenergy.com/',
+  linkLabel: 'View Website'
+},
+
+{
+    id: 'cipher-wheels',
+    category: 'fullstack',
+    title: 'Cipher Wheels - Electric Vehicle Booking Platform',
+    badge: 'Laravel + PHP + REST API + MQTT',
+    shortDesc: 'An Uber-like electric vehicle booking platform featuring an admin dashboard, REST API integration, MQTT-based notifications, ride booking and order management, and centralized management of drivers, riders, services, and subscriptions.',
+    tags: [
+        'Laravel',
+        'PHP',
+        'MySQL',
+        'REST API Integration',
+        'MQTT Notifications',
+        'Admin Dashboard',
+        'Ride Booking',
+        'Order Management',
+        'Driver Management',
+        'Electric Vehicle Services'
+    ],
+    images: [
+        'project/wheels2.png',
+        'project/wheels1.png',
+        'project/wheels3.png'
+    ],
+    image: 'project/wheels2.png',
+    link: 'https://play.google.com/store/apps/details?id=com.cipherwheels',
+    linkLabel: 'View App'
+},
+
   {
     id: 'ucc-employment',
     category: 'fullstack',
     title: 'UCC Employment Exchange – Job Portal',
     badge: 'Laravel + PHP + MySQL',
     shortDesc: 'A complete job portal streamlining the hiring process between companies and job seekers, with role-based access for Admin, Employer, and Candidate.',
-    tags: ['Laravel', 'PHP', 'MySQL', 'Role-Based Access', 'Job Posting', 'Candidate Management']
+    tags: ['Laravel', 'PHP', 'MySQL', 'Role-Based Access', 'Job Posting', 'Candidate Management','Student Registration','Employer Registration'],
+    images: [
+      'project/ucc1.png',
+      'project/ucc2.png',
+      'project/ucc3.png',
+      'project/ucc4.png',
+      'project/ucc5.png'
+    ],
+    image: 'project/ucc1.png',
+    link: 'https://uccemployment.com/',
+    linkLabel: 'View Live Site'
   },
+    {
+    id: 'bagya-sree',
+    category: 'fullstack',
+    title: 'Baghya Sree – Women\'s Fashion E-commerce Platform',
+    badge: 'Laravel + PHP + MySQL',
+    shortDesc: 'A women-focused e-commerce website with product catalogue, shopping cart, and order management, backed by an admin dashboard for managing products, categories, customers, and orders.',
+    tags: ['Laravel', 'PHP', 'MySQL', 'E-commerce', 'Admin Dashboard', 'Product Management', 'Order Management'],
+    images: [
+      'project/bagya1.png',
+      'project/bagya2.png',
+      'project/bagya3.png'
+    ],
+    image: 'project/bagya1.png',
+    link: 'https://bhagyashree.biz/',
+    linkLabel: 'View Live Site'
+  },
+
   {
-    id: 'hrm-system',
-    category: 'backend',
-    title: 'HRM – Human Resource Management System',
-    badge: 'Laravel + MySQL',
-    shortDesc: 'A production-ready HRM system managing employee records, payroll processing, staff administration, and calendar scheduling through secure, role-based access.',
-    tags: ['Laravel', 'MySQL', 'Payroll Processing', 'Staff Management', 'Role-Based Access']
+    id: 'ciphereats',
+    category: 'fullstack',
+    title: 'CipherEats – Food Delivery App (API & Admin Dashboard)',
+    badge: 'Laravel + REST API + MySQL',
+    shortDesc: 'A food delivery platform where I built the backend REST API powering the mobile app and the admin dashboard for managing restaurants, menus, orders and delivery operations.',
+    tags: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Admin Dashboard', 'Food Delivery', 'Order Management','FireBase Notification'],
+    images: [
+      'project/ciphereats1.png',
+      'project/ciphereats2.png',
+      'project/ciphereats3.png'
+    ],
+    image: 'project/ciphereats1.png',
+    link: 'https://play.google.com/store/apps/details?id=com.ciphereats.customer',
+    linkLabel: 'View Project'
   },
+  
   {
     id: 'ryde-easy',
     category: 'backend',
@@ -44,20 +190,69 @@ const PROJECTS = [
     tags: ['Laravel', 'MySQL', 'REST API', 'JavaScript', 'Fleet Management', 'Document Tracking']
   },
   {
-    id: 'goda-admin',
-    category: 'backend',
-    title: 'Goda – Food Delivery Admin Panel',
-    badge: 'Laravel + PHP',
-    shortDesc: 'A Laravel-based admin panel powering a food delivery app, managing orders, stores, delivery partners, and real-time operations.',
-    tags: ['Laravel', 'PHP', 'MySQL', 'Order Management', 'Admin Panel']
-  },
+    id: 'tt-devassy',
+    category: 'fullstack',
+    title: 'TT Devassy Jewellers – Website & Admin Dashboard',
+    badge: 'Web Development + Admin Dashboard + CMS',
+    shortDesc: 'A jewellery business website with a custom admin dashboard for managing website content and business operations. Developed modules for banner management, gallery, branch details, offers, user management, payment tracking, notifications, customer enquiries and sub-admin access.',
+    tags: [
+        'PHP',
+        'MySQL',
+        'Admin Dashboard',
+        'CMS',
+        'REST Api',
+        'User Management',
+        'Payment Management',
+        'Role-Based Access',
+        'notification'
+    ],
+    images: [
+        'project/tt1.png',
+        'project/tt2.png',
+        'project/tt3.png'
+    ],
+    image: 'project/tt1.png',
+    link: 'https://play.google.com/store/apps/details?id=com.ttdevassy&hl=en_IN',
+    linkLabel: 'View App'
+},
+{
+    id: 'tt-devassy',
+    category: 'fullstack',
+    title: 'TT Devassy Jewellers – Jewellery Website & Admin Dashboard',
+    badge: 'PHP + MySQL + Admin Dashboard',
+    shortDesc: 'Developed a jewellery business website with a custom admin dashboard to manage website content and business operations. The dashboard includes banner management, gallery image uploads, branch management, offers, user management, payment tracking, notifications, customer enquiries, and administrative settings.',
+    tags: [
+        'PHP',
+        'MySQL',
+        'Admin Dashboard',
+        'CMS',
+        'Notifications',
+        'Customer Enquiries'
+    ],
+    images: [
+        'project/chungath.png'
+        
+    ],
+    image: 'project/chungath.png',
+    link: 'https://play.google.com/store/search?q=chungath+jewellery&c=apps&hl=en_IN',
+    linkLabel: 'View App'
+},
+  
   {
     id: 'jk-finlaw',
     category: 'fullstack',
     title: 'JK Finlaw & Tax Advisory – Business Website',
     badge: 'WordPress + Elementor',
     shortDesc: 'A WordPress website for JK Finlaw & Tax Advisory LLP, built for performance, usability, and content management flexibility with dynamic blog, newsletter, and event modules.',
-    tags: ['WordPress', 'Elementor', 'PHP', 'Responsive Design', 'CMS']
+    tags: ['WordPress', 'Elementor', 'PHP', 'Responsive Design', 'CMS'],
+     images: [
+      'project/jk1.png',
+      'project/jk2.png'
+      
+    ],
+    image: 'project/jk1.png',
+    link: 'https://jkfinlaw.com/',
+    linkLabel: 'View Live Site'
   },
   {
     id: 'vamoch-agency',
@@ -65,8 +260,17 @@ const PROJECTS = [
     title: 'Vamoch Creative Agency – Dynamic Website',
     badge: 'HTML5 + CSS3 + Core PHP',
     shortDesc: 'A fully responsive creative agency website built with HTML, CSS, and Core PHP, featuring a custom dynamic CMS and animated dark-themed UI.',
-    tags: ['Core PHP', 'HTML5', 'CSS3', 'Responsive Design', 'Dynamic CMS']
-  }
+    tags: ['Core PHP', 'HTML5', 'CSS3', 'Responsive Design', 'Dynamic CMS'],
+    images: [
+      'project/vamoch1.png',
+      'project/vamoch2.png',
+      'project/vamoch3.png',
+      'project/vamoch4.png'
+    ],
+    image: 'project/vamoch1.png',
+    link: 'https://vamoch.com',
+    linkLabel: 'View Live Site'
+}
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -82,6 +286,7 @@ function renderProjects(items) {
   container.innerHTML = items.map(project => `
     <div class="project-card reveal tilt-card" data-category="${project.category}">
       <div class="project-body">
+        <img src="${project.image || 'img/projects/placeholder.jpg'}" alt="${project.title}" class="project-image" style="width:100%;height:auto;margin-bottom:12px;" onclick="openGalleryModal('${project.id}')"/>
         
         <h3 class="project-title">${project.title}</h3>
         <p class="project-desc">${project.shortDesc}</p>
@@ -89,6 +294,11 @@ function renderProjects(items) {
         <div class="skill-tags" style="margin-bottom: 0;">
           ${project.tags.map(t => `<span class="tag">${t}</span>`).join('')}
         </div>
+
+        ${project.link ? `
+        <div style="margin-top: 16px;">
+          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🔗 ${project.linkLabel || 'View Project'} ➔</a>
+        </div>` : ''}
       </div>
     </div>
   `).join('');
@@ -165,5 +375,26 @@ function closeProjectModal() {
 }
 
 function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return str.replace(/\u0026/g, "\u0026amp;").replace(/\u003c/g, "\u0026lt;").replace(/\u003e/g, "\u0026gt;");
+}
+
+function openGalleryModal(id) {
+  const project = PROJECTS.find(p => p.id === id);
+  if (!project) return;
+  const modal = document.getElementById('gallery-modal');
+  const body = document.getElementById('gallery-body');
+  if (!modal || !body) return;
+  if (project.images && project.images.length > 0) {
+    body.innerHTML = project.images.map((url, idx) => `
+      <img src="${url}" alt="${project.title} image ${idx + 1}" class="gallery-image" style="width:100%;margin-bottom:8px;" />
+    `).join('');
+  } else {
+    body.innerHTML = `<p style="color:var(--text-secondary);">No images available.</p>`;
+  }
+  modal.classList.add('active');
+}
+
+function closeGalleryModal() {
+  const modal = document.getElementById('gallery-modal');
+  if (modal) modal.classList.remove('active');
 }
